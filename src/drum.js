@@ -164,9 +164,10 @@ export function families(drum, count = HEARD) {
     if (m && last && last.m === m && !last.twin && Math.abs(cents(drum.omega[i], drum.omega[last.i])) < 6) { last.twin = i; continue; }
     out.push({ i, m, n, purity, ratio: h.ratios[i], off: h.off[i], near: Math.max(1, Math.round(h.ratios[i])) });
   }
-  if (out.some((f) => f.purity < 0.98)) return { list: out, miss: h.miss, f0: h.f0 }; // lopsided: name each by its largest part
+  if (out.some((f) => f.purity < 0.98)) return { list: out, miss: out.reduce((s, f) => s + Math.abs(f.off), 0) / out.length, f0: h.f0 }; // lopsided: name each by its largest part
+  const miss = out.reduce((s, f) => s + Math.abs(f.off), 0) / out.length; // each shape once
   const seen = {}; // nth of its kind: circles, counting the rim; split twins share a number
   for (const f of out) { const s = (seen[f.m] ??= []); s.push(f); }
   for (const m in seen) { let n = 0, left = 0; for (const f of seen[m]) { if (left > 0) { f.n = n; left = 0; } else { f.n = ++n; left = +m && f.twin === undefined ? 1 : 0; } } }
-  return { list: out, miss: h.miss, f0: h.f0 };
+  return { list: out, miss, f0: h.f0 };
 }

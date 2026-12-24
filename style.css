@@ -12,19 +12,20 @@ a { color: var(--pale); text-underline-offset: 3px; } a:hover { color: var(--zar
 
 .stage { position: relative; height: 100svh; min-height: 640px; max-height: 1080px; display: grid; grid-template: "say head" minmax(0, 1fr) "acts head" auto "score score" auto / minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; overflow: hidden;
   background: repeating-linear-gradient(90deg, #ffffff07 0 1px, #0000 1px 3px), repeating-linear-gradient(0deg, #00000012 0 1px, #0000 1px 4px), var(--silk); }
-.say { grid-area: say; padding: clamp(24px, 6svh, 72px) 0 0 var(--pad); }
+.say { grid-area: say; padding: clamp(24px, 5svh, 72px) 0 0 var(--pad); }
 h1 { font: 400 clamp(2.125rem, min(5.4vw, 9.4svh), 5.5rem)/.98 Rozha, serif; letter-spacing: -.015em; text-wrap: balance; max-width: 11ch; }
-#state { margin-top: 20px; font-size: 1.375rem; line-height: 1.35; font-weight: 600; max-width: 30ch; min-height: 4.05em; }
-.how { margin-top: 10px; color: var(--pale); max-width: 34ch; }
+#state { margin-top: 20px; font-size: 1.375rem; line-height: 1.35; font-weight: 600; max-width: 32ch; min-height: 5.4em; }
+.how { margin-top: 10px; color: var(--pale); max-width: 48ch; }
 .head { grid-area: head; position: relative; min-height: 0; min-width: 0; }
-#drum { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: pointer; border-radius: 12px; }
+#drum { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 12px; }
+#skin { position: absolute; border-radius: 50%; touch-action: none; cursor: pointer; }
 #drum:focus-visible { outline-offset: -6px; }
-.acts { grid-area: acts; padding: 0 0 18px var(--pad); display: flex; flex-wrap: wrap; gap: 8px; }
+.acts { grid-area: acts; padding: 0 0 18px var(--pad); display: grid; grid-template-columns: repeat(2, max-content); gap: 8px; }
 button { font: 600 1.0625rem/1 Mukta, sans-serif; color: inherit; cursor: pointer; }
 .acts button { min-height: 48px; padding: 2px 14px 0; border: 2px solid var(--zari); border-radius: 4px; background: none; color: #fff; transition: background .2s, color .2s; }
 .acts .go { background: var(--zari); color: var(--ink); font-weight: 700; }
-.acts button:disabled { opacity: .45; cursor: default; }
-@media (hover: hover) { .acts button:not(:disabled):hover { background: var(--pale); color: var(--ink); } }
+.acts button[aria-disabled=true] { opacity: .45; cursor: default; }
+@media (hover: hover) { .acts button:not([aria-disabled=true]):hover { background: var(--pale); color: var(--ink); } }
 .acts button:active { transform: translateY(1px); }
 
 .score { grid-area: score; position: relative; height: clamp(178px, 27svh, 226px); }
@@ -47,7 +48,7 @@ h2 { font: 400 clamp(2rem, 4.6vw, 3.75rem)/1.02 Rozha, serif; margin-bottom: 28p
 .last h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
 .end { margin-top: 44px; font-weight: 600; }
 @media (max-width: 860px) {
-  .stage { grid-template: "say" auto "head" minmax(0, 1fr) "score" auto "acts" auto / minmax(0, 1fr); min-height: 600px; }
+  .stage { grid-template: "say" auto "head" minmax(min(64vw, 340px), 1fr) "score" auto "acts" auto / minmax(0, 1fr); height: auto; min-height: 100svh; max-height: none; }
   .say { padding: 18px var(--pad) 0; } h1 { max-width: none; font-size: clamp(1.75rem, 8.6vw, 3.25rem); }
   #state { font-size: 1.0625rem; margin-top: 8px; min-height: 4.05em; max-width: none; } .how { margin-top: 2px; font-size: 1rem; line-height: 1.3; max-width: none; }
   .score { height: 158px; } .border { height: 56px; } .border text { font-size: 19px; } .bead { width: 34px; height: 34px; }

@@ -8,25 +8,25 @@ Most drums thud. The mridangam and the tabla have a note, because of the black p
 
 - **Tap** the skin to play it. Where you tap changes the sound.
 - **Lay the paste** puts on eight layers, each a little smaller than the last. The beads on the gold border are the overtones. Watch them stack.
-- **Drag** to smear on a patch of your own and try to beat 16 cents.
+- **Drag** to smear on a patch of your own and try to beat 18 cents.
 - **Tap a bead** to hear one overtone alone, with sand gathering where the skin stays still.
 
 ## Why it works
 
-A string sounds at 1, 2, 3, 4 times its lowest frequency, and your ear hears one note. A plain round skin sounds at 1, 1.59, 2.14, 2.30, 2.65 times, which fit nothing. Weight in the middle slows some of those shapes more than others. With the right patch, nine of them land on five notes.
+A string sounds at 1, 2, 3, 4 times its lowest frequency, and your ear hears one note. A plain round skin sounds at 1, 1.59, 2.14, 2.30, 2.65 times, which fit nothing. Weight in the middle slows some of those shapes more than others. With the right patch, nine of them land close to five notes.
 
 C. V. Raman wrote about this in *Nature* in 1920, and in full in *The Indian musical drums* (1934).
 
 | | Bare skin | With the patch |
 |---|---|---|
-| Overtones within half a semitone of a whole multiple | 2 of 9 | 9 of 9 |
-| Average miss | 136 cents | 16 cents |
+| Overtones within half a semitone of a whole multiple of the base note | 2 of 9 | 9 of 9 |
+| Average miss | 148 cents | 18 cents |
 
-A cent is a hundredth of a semitone.
+A cent is a hundredth of a semitone. The base note is placed for the best overall fit, up to 40 cents either way. Most overtones come in pairs of the same pitch, and each pair counts once. This is better, not perfect: in the finished patch the first overtone is still 40 cents sharp and the second 40 flat.
 
 ## How it is worked out
 
-`src/drum.js` solves for the shapes and frequencies of a stretched skin with any weight pattern on it. It writes each shape as a sum of 170 plain-drum shapes (Bessel functions), which turns the problem into a matrix one. It starts each solve from the last answer, so it keeps up while you smear.
+`src/drum.js` solves for the shapes and frequencies of a stretched skin with any weight pattern on it. It writes each shape as a sum of 170 plain-drum shapes (Bessel functions), which turns the problem into a matrix one. It starts each solve from the last answer, so it can update while you smear.
 
 `src/sound.js` adds the solved overtones together. Nothing is a recording.
 
@@ -38,7 +38,7 @@ A cent is a hundredth of a semitone.
 | Even paste all over: every overtone halves at 4 times the weight | holds |
 | Turning the patch changes nothing | holds |
 
-The patch comes from a small search over size, weight and edge softness, scored on average miss. It ended at a radius of 0.43 of the skin and a density ratio of 3.7 squared at the centre. The paper gives 0.45 to 0.55 and 2.5 to 4 for tablas as made.
+The patch comes from a small search over size, weight and edge softness, scored on average miss (counting both of each pair). It ended at a radius of 0.43 of the skin and a density ratio of 3.7 squared at the centre. The paper gives 0.45 to 0.55 and 2.5 to 4 for tablas as made.
 
 ## Limits
 

@@ -31,11 +31,11 @@ test('turning a patch does not change what it sounds like', () => {
   const a = new Drum(), b = new Drum(); a.disc(0.3, 0, 0.35, 5); const t = 2 * Math.PI * 24 / NT; b.disc(0.3 * Math.cos(t), 0.3 * Math.sin(t), 0.35, 5); a.solve(40); b.solve(40);
   for (let i = 0; i < 12; i++) close(a.omega[i], b.omega[i], 1e-6, `mode ${i}`);
 });
-test('numbers on the page: nine overtones, five notes, 136 cents before and 16 after', () => {
+test('numbers on the page: nine overtones, five notes, 148 cents before and 18 after', () => {
   const d = new Drum(); let f = families(d);
-  assert.equal(f.list.length, 9); assert.equal(Math.round(f.miss), 136); assert.equal(f.list.filter((b) => Math.abs(b.off) < 50).length, 2);
+  assert.equal(f.list.length, 9); assert.equal(Math.round(f.miss), 148); assert.equal(f.list.filter((b) => Math.abs(b.off) < 50).length, 2);
   for (const l of layers(8)) d.disc(0, 0, l.R, l.w); d.solve(40); f = families(d);
-  assert.equal(f.list.length, 9); assert.equal(Math.round(f.miss), 16); assert.ok(f.list.every((b) => Math.abs(b.off) <= 41));
+  assert.equal(f.list.length, 9); assert.equal(Math.round(f.miss), 18); assert.ok(f.list.every((b) => Math.abs(b.off) <= 41));
   assert.deepEqual(f.list.map((b) => b.near).sort(), [1, 2, 3, 3, 4, 4, 5, 5, 5]);
 });
 test('a quick solve after each layer agrees with a long one', () => {
