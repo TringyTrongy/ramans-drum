@@ -1,0 +1,58 @@
+@font-face { font-family: Rozha; src: url(fonts/rozha.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Mukta; src: url(fonts/mukta-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Mukta; src: url(fonts/mukta-600.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: Mukta; src: url(fonts/mukta-700.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+:root { --silk: #0b3a8f; --deep: #072a6b; --zari: #e2b04a; --pale: #fbe9bf; --ink: #061a42; --pad: clamp(16px, 4vw, 60px); --ease: cubic-bezier(.16, 1, .3, 1); }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--deep); color: #fff; font: 400 1.125rem/1.55 Mukta, sans-serif; scrollbar-color: var(--zari) var(--deep); }
+::selection { background: var(--zari); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--pale); outline-offset: 3px; }
+a { color: var(--pale); text-underline-offset: 3px; } a:hover { color: var(--zari); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.stage { position: relative; height: 100svh; min-height: 640px; max-height: 1080px; display: grid; grid-template: "say head" minmax(0, 1fr) "acts head" auto "score score" auto / minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; overflow: hidden;
+  background: repeating-linear-gradient(90deg, #ffffff07 0 1px, #0000 1px 3px), repeating-linear-gradient(0deg, #00000012 0 1px, #0000 1px 4px), var(--silk); }
+.say { grid-area: say; padding: clamp(24px, 6svh, 72px) 0 0 var(--pad); }
+h1 { font: 400 clamp(2.125rem, min(5.4vw, 9.4svh), 5.5rem)/.98 Rozha, serif; letter-spacing: -.015em; text-wrap: balance; max-width: 11ch; }
+#state { margin-top: 20px; font-size: 1.375rem; line-height: 1.35; font-weight: 600; max-width: 30ch; min-height: 4.05em; }
+.how { margin-top: 10px; color: var(--pale); max-width: 34ch; }
+.head { grid-area: head; position: relative; min-height: 0; min-width: 0; }
+#drum { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: pointer; border-radius: 12px; }
+#drum:focus-visible { outline-offset: -6px; }
+.acts { grid-area: acts; padding: 0 0 18px var(--pad); display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: 600 1.0625rem/1 Mukta, sans-serif; color: inherit; cursor: pointer; }
+.acts button { min-height: 48px; padding: 2px 14px 0; border: 2px solid var(--zari); border-radius: 4px; background: none; color: #fff; transition: background .2s, color .2s; }
+.acts .go { background: var(--zari); color: var(--ink); font-weight: 700; }
+.acts button:disabled { opacity: .45; cursor: default; }
+@media (hover: hover) { .acts button:not(:disabled):hover { background: var(--pale); color: var(--ink); } }
+.acts button:active { transform: translateY(1px); }
+
+.score { grid-area: score; position: relative; height: clamp(178px, 27svh, 226px); }
+.beads { position: absolute; inset: 0; }
+.bead { position: absolute; left: 0; top: 0; width: 44px; height: 44px; padding: 0; border: 0; background: none; transition: transform .7s var(--ease), opacity .3s; }
+.bead svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bead .disc { fill: var(--silk); stroke: #fff; stroke-width: 2; stroke-dasharray: 4.4 3.2; transition: fill .35s; }
+.bead .node { fill: none; stroke: #fff; stroke-width: 2; }
+.bead.in .disc { fill: var(--zari); stroke: var(--zari); stroke-dasharray: none; } .bead.in .node { stroke: var(--ink); }
+.bead:hover .disc { fill: #2a5cb8; } .bead.in:hover .disc { fill: var(--pale); }
+.bead[aria-pressed=true] .disc { stroke: #fff; stroke-width: 5; stroke-dasharray: none; }
+.border { position: absolute; left: 0; bottom: 0; width: 100%; height: 78px; display: block; }
+.border text { font: 400 26px Rozha, serif; fill: var(--zari); text-anchor: middle; }
+
+.tell { background: var(--deep); padding: clamp(56px, 8vw, 110px) var(--pad); }
+.tell + .tell { padding-top: 0; }
+h2 { font: 400 clamp(2rem, 4.6vw, 3.75rem)/1.02 Rozha, serif; margin-bottom: 28px; text-wrap: balance; }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 48px; }
+.last .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1120px; }
+.last h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.end { margin-top: 44px; font-weight: 600; }
+@media (max-width: 860px) {
+  .stage { grid-template: "say" auto "head" minmax(0, 1fr) "score" auto "acts" auto / minmax(0, 1fr); min-height: 600px; }
+  .say { padding: 18px var(--pad) 0; } h1 { max-width: none; font-size: clamp(1.75rem, 8.6vw, 3.25rem); }
+  #state { font-size: 1.0625rem; margin-top: 8px; min-height: 4.05em; max-width: none; } .how { margin-top: 2px; font-size: 1rem; line-height: 1.3; max-width: none; }
+  .score { height: 158px; } .border { height: 56px; } .border text { font-size: 19px; } .bead { width: 34px; height: 34px; }
+  .bead::after { content: ''; position: absolute; inset: -5px; }
+  .acts { padding: 12px var(--pad) 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .acts button { padding-inline: 6px; font-size: 1rem; min-height: 46px; }
+  .cols, .last .cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

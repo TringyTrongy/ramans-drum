@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raman’s drum: how a thud becomes a note</title>
+<meta name="description" content="Most drums have no note. The mridangam does, because of a patch of black paste. Lay it on and hear it happen.">
+<meta name="theme-color" content="#0b3a8f">
+<meta property="og:title" content="Raman’s drum: how a thud becomes a note">
+<meta property="og:description" content="Most drums have no note. The mridangam does, because of a patch of black paste. Lay it on and hear it happen.">
+<meta property="og:image" content="https://tringytrongy.github.io/ramans-drum/media/card.png">
+<meta property="og:url" content="https://tringytrongy.github.io/ramans-drum/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/rozha.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="stage">
+    <div class="say">
+      <h1>A drum is not supposed to have a note</h1>
+      <p id="state"></p>
+      <p class="how" id="how">Tap the skin to play it. Drag to smear on paste of your own.</p>
+    </div>
+    <div class="head">
+      <canvas id="drum" tabindex="0" role="button" aria-describedby="keys"></canvas>
+      <p class="sr" id="keys">Press Enter to strike. Arrow keys move the spot. Shift and an arrow key smears paste.</p>
+    </div>
+    <div class="acts">
+      <button class="go" id="lay">Lay the paste</button>
+      <button id="both">Bare, then pasted</button>
+      <button id="off">Paste off-centre</button>
+      <button id="wipe">Scrape it off</button>
+    </div>
+    <div class="score" role="group" aria-label="Overtones">
+      <div class="beads" id="beads"></div>
+      <svg class="border" id="border" aria-hidden="true"></svg>
+    </div>
+    <p class="sr" id="heard" role="status"></p>
+  </section>
+
+  <section class="tell">
+    <h2>Nine overtones, five notes</h2>
+    <div class="cols">
+      <p>Hit a string and it sounds at one frequency and at two, three and four times that frequency. Your ear hears those as one note. Hit a plain round skin and the extra frequencies fall at 1.59, 2.14, 2.30 and 2.65 times the lowest, which fit nothing. Your ear hears a thud.</p>
+      <p>The black patch in the middle of a mridangam or tabla adds weight where some shapes move a lot and others hardly at all, so it slows each one by a different amount. With the right weight and width, nine overtones fall into line on five notes. C. V. Raman first wrote about it in 1920, and in 1934 he showed how nine overtones make five notes.</p>
+      <p>Each bead on the gold border is one overtone, and the lines on it show where the skin stays still. Tap a bead to hear it alone. The sand gathers on those still lines, which is how Raman mapped them.</p>
+    </div>
+  </section>
+
+  <section class="tell last">
+    <h2>What this leaves out</h2>
+    <div class="cols">
+      <p>This is an ideal skin: evenly stretched, held at the rim, with no stiffness. The air inside and the jackwood shell are missing. (The air is how timpani get their note, without any paste.) How long each overtone rings is my guess, and it is the same guess with and without paste. Every sound is computed from the solved overtones. None of it is a recording.</p>
+      <p>The skin is retuned after every change so that the second overtone stays put. Without that, paste would also lower the pitch, and the comparison would be unfair.</p>
+      <p>The patch is eight discs, each a little smaller than the one under it, which is how makers build it. I searched for the size and weight that tune best. The result sits close to the range Sathej and Adhikari give for real tablas. Real makers tune by ear.</p>
+      <p>Read more: <a href="https://arxiv.org/abs/0809.1320">The eigenspectra of Indian musical drums</a> (Sathej and Adhikari), whose published numbers this solver is tested against, and <a href="https://repository.ias.ac.in/39763">Vibrations of Indian musical drums regarded as composite membranes</a> (Ramakrishna and Sondhi, 1954).</p>
+    </div>
+    <p class="end">Made by <a href="https://github.com/TringyTrongy">Viswes</a>. <a href="https://github.com/TringyTrongy/ramans-drum">Code and tests on GitHub</a>.</p>
+  </section>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
